@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>MyStore — Social Media Boost</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:rgba(255,255,255,.09);--muted:#9aa8bd;--white:#f7f9ff;--gold:#ffc857;--orange:#ff7b36;--cyan:#54d6d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(255,123,54,.13),transparent 35%),radial-gradient(ellipse at 0% 30%,rgba(84,214,208,.09),transparent 32%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:-.7px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--gold),var(--orange));display:grid;place-items:center;color:#17131a;font-size:22px;box-shadow:0 8px 25px #ff9c3c35}
+.nav{display:flex;align-items:center;gap:27px;color:#c0cada;font-size:13px}.nav a:hover{color:var(--gold)}.nav-cta{padding:11px 17px;border:1px solid #ffc85770;border-radius:12px;color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;padding:75px 0 65px;min-height:520px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffc85755;background:#ffc85712;color:var(--gold);border-radius:99px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+h1{font-family:'Space Grotesk';font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-3px;margin:22px 0 18px}h1 span{color:var(--gold)}.hero p{color:var(--muted);line-height:1.8;max-width:510px;font-size:15px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:13px;padding:14px 20px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(110deg,var(--gold),#ff9b45);color:#17131a;box-shadow:0 12px 28px #ff9b4528}.secondary{border:1px solid var(--line);background:#ffffff08;color:#fff}
+.art{position:relative;min-height:360px;display:grid;place-items:center}.orbit{position:absolute;width:330px;height:330px;border:1px solid #ffc85738;border-radius:50%;box-shadow:0 0 80px #ff9c3c12,inset 0 0 70px #ff9c3c0a}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #54d6d044;border-radius:50%;inset:25px}.orbit:after{inset:-22px;border-color:#ffc85725}
+.pirate-card{position:relative;width:275px;height:300px;border:1px solid #ffffff1c;border-radius:30px;background:linear-gradient(145deg,#202c41,#101827 70%);box-shadow:0 30px 80px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.pirate-card:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffc85712;top:-90px;right:-65px}.hat{width:150px;height:72px;position:relative;margin-bottom:8px;z-index:1}.hat-top{position:absolute;width:78px;height:60px;background:linear-gradient(145deg,#ffe59a,#d99b42);border:4px solid #8b5429;border-radius:55% 55% 12% 12%;left:36px;top:0;transform:rotate(-5deg)}.hat-band{position:absolute;width:90px;height:15px;background:#d74735;border:3px solid #8b5429;border-radius:8px;left:30px;top:43px;z-index:2;transform:rotate(-3deg)}.hat-brim{position:absolute;width:150px;height:27px;background:linear-gradient(#ffe59a,#d99b42);border:4px solid #8b5429;border-radius:50%;left:0;top:47px;z-index:3}
+.face{width:120px;height:130px;background:linear-gradient(145deg,#f8c18f,#d98d61);border-radius:48% 48% 45% 45%;position:relative;border:3px solid #6b3d2a;box-shadow:inset -12px -8px #9b5b4430}.hair{position:absolute;top:-8px;left:3px;width:108px;height:40px;background:#38251f;border-radius:55% 55% 25% 25%;clip-path:polygon(0 0,100% 0,93% 65%,75% 40%,65% 85%,48% 42%,34% 88%,20% 44%,5% 78%)}.eye{position:absolute;top:53px;width:8px;height:12px;border-radius:50%;background:#251b18}.eye.left{left:31px}.eye.right{right:31px}.scar{position:absolute;top:74px;left:49px;width:23px;height:3px;background:#a64c3b;transform:rotate(12deg);border-radius:5px}.smile{position:absolute;bottom:24px;left:46px;width:28px;height:13px;border-bottom:3px solid #7e352b;border-radius:50%}
+.pirate-label{margin-top:15px;font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:2px;color:var(--gold)}.floating{position:absolute;background:#182337;border:1px solid var(--line);padding:11px 14px;border-radius:14px;font-size:12px;box-shadow:0 12px 35px #0005}.float1{top:40px;left:0}.float2{bottom:35px;right:-5px}.floating b{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:5px 0 65px}.stat{padding:19px 21px;border:1px solid var(--line);border-radius:17px;background:#ffffff05}.stat strong{font-family:'Space Grotesk';font-size:22px;color:var(--gold);display:block}.stat span{font-size:12px;color:var(--muted)}
+.section-head{text-align:center;margin-bottom:30px}.section-head small{color:var(--cyan);font-weight:800;letter-spacing:1.8px;font-size:10px}.section-head h2{font:700 clamp(28px,4vw,40px) 'Space Grotesk';letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted);font-size:13px}
+.order-area{padding:28px 0 85px}.order-card{max-width:850px;margin:auto;background:linear-gradient(145deg,#151f31,#101827);border:1px solid var(--line);border-radius:25px;padding:30px;box-shadow:0 25px 70px #0004}
+.steps{display:flex;gap:9px;margin-bottom:25px}.step{height:4px;flex:1;background:#ffffff16;border-radius:10px}.step.active{background:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#dce4f2}select,input,textarea{width:100%;border:1px solid #ffffff19;background:#0c1422;color:#fff;padding:14px 14px;border-radius:12px;font:500 13px 'DM Sans';outline:none}select:focus,input:focus,textarea:focus{border-color:#ffc857aa;box-shadow:0 0 0 3px #ffc85712}select option{background:#101827}input::placeholder,textarea::placeholder{color:#68768c}.hint{font-size:10px;color:#8190a6;line-height:1.5}
+.price-box{grid-column:1/-1;background:#0b1421;border:1px solid #ffc85740;border-radius:15px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.price-box small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.price-box strong{font:700 25px 'Space Grotesk';color:var(--gold)}.price-note{font-size:11px;color:#91a0b5;text-align:right;line-height:1.6}
+.submit{grid-column:1/-1;width:100%;margin-top:3px}.fineprint{text-align:center;color:#75849a;font-size:10px;margin:15px 0 0;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:0 0 85px}.feature{background:#ffffff05;border:1px solid var(--line);border-radius:17px;padding:22px}.feature-icon{font-size:22px}.feature h3{font:700 15px 'Space Grotesk';margin:13px 0 7px}.feature p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8290a5;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot b{color:#fff}
+@media(max-width:760px){.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:55px 0 35px;gap:15px}.hero-copy{text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.art{min-height:340px}.stats{margin-bottom:55px}.features{grid-template-columns:1fr;margin-bottom:55px}.form-grid{grid-template-columns:1fr}.field.full,.price-box,.submit{grid-column:1}.order-card{padding:20px}.price-box{align-items:flex-start;flex-direction:column}.price-note{text-align:left}.float1{left:2%}.float2{right:0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#"><span class="brandmark">☠</span> MyStore<span style="color:var(--gold)">.</span></a>
+  <nav class="nav"><a href="#layanan">Layanan</a><a href="#pesan">Cara Pesan</a><a class="nav-cta" href="#pesan">Pesan Sekarang ↗</a></nav>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow">✦ Social Media Growth Service</div>
+    <h1>Boost akunmu.<br><span>Naik level!</span></h1>
+    <p>Tingkatkan jangkauan akun media sosial dengan layanan followers, likes, views, dan lainnya. Pilih layanan, isi detail pesanan, lalu lanjutkan langsung melalui WhatsApp admin.</p>
+    <div class="hero-actions"><a class="btn primary" href="#pesan">Mulai Pesan <span>↗</span></a><a class="btn secondary" href="#layanan">Lihat Layanan</a></div>
+  </div>
+  <div class="art" aria-label="Ilustrasi bajak laut anime bertema petualangan">
+    <div class="orbit"></div>
+    <div class="floating float1">⚡ <b>Fast order</b><br><span style="color:#9aa8bd">Praktis via WhatsApp</span></div>
+    <div class="pirate-card"><div class="hat"><div class="hat-top"></div><div class="hat-band"></div><div class="hat-brim"></div></div><div class="face"><div class="hair"></div><i class="eye left"></i><i class="eye right"></i><i class="scar"></i><i class="smile"></i></div><div class="pirate-label">MY STORE CREW</div></div>
+    <div class="floating float2">💰 Mulai <b>Rp5.000</b><br><span style="color:#9aa8bd">Estimasi 100 kuantitas</span></div>
+  </div>
+</section>
+<section class="wrap stats" id="layanan">
+  <div class="stat"><strong>7 Platform</strong><span>Pilihan platform populer</span></div>
+  <div class="stat"><strong>Rp5.000</strong><span>Estimasi harga awal</span></div>
+  <div class="stat"><strong>WhatsApp</strong><span>Pemesanan langsung ke admin</span></div>
+</section>
+<section class="wrap order-area" id="pesan">
+  <div class="section-head"><small>FORM PEMESANAN</small><h2>Atur pesananmu</h2><p>Isi detail dengan benar. Rincian pesanan akan otomatis disiapkan di WhatsApp.</p></div>
+  <div class="order-card">
+    <div class="steps"><div class="step active"></div><div class="step active"></div><div class="step active"></div></div>
+    <form id="orderForm" class="form-grid">
+      <div class="field"><label for="platform">Pilih platform</label>
+        <select id="platform" required>
+          <option value="">Pilih platform</option><option>TikTok</option><option>Instagram</option><option>WhatsApp</option><option>YouTube</option><option>Facebook</option><option>Shopee</option><option>Roblox</option><option>Spotify</option>
+        </select>
+      </div>
+      <div class="field"><label for="service">Jenis layanan</label>
+        <select id="service" required disabled><option value="">Pilih platform dulu</option></select>
+      </div>
+      <div class="field full"><label for="link">Link akun / postingan</label><input id="link" type="url" placeholder="https://..." required><span class="hint">Pastikan link benar dan bisa diakses agar pesanan tidak salah tujuan.</span></div>
+      <div class="field"><label for="quantity">Jumlah pesanan</label><input id="quantity" type="number" min="100" step="100" value="100" required><span class="hint" id="minHint">Minimal pesanan 100.</span></div>
+      <div class="field"><label for="contact">Nama pemesan (opsional)</label><input id="contact" type="text" placeholder="Nama kamu"></div>
+      <div class="price-box"><div><small>Estimasi total harga</small><strong id="total">Rp5.000</strong></div><div class="price-note">Tarif estimasi: <b style="color:#fff">100 = Rp5.000</b><br>Harga final dikonfirmasi admin.</div></div>
+      <button class="btn primary submit" type="submit">Pesan via WhatsApp <span>↗</span></button>
+    </form>
+    <p class="fineprint">Dengan melanjutkan, kamu akan diarahkan ke WhatsApp admin MyStore. Pesanan diproses setelah detail dan harga dikonfirmasi admin.</p>
+  </div>
+</section>
+<section class="wrap features">
+  <div class="feature"><div class="feature-icon">🎯</div><h3>Pilih sesuai kebutuhan</h3><p>Tentukan platform dan layanan yang ingin kamu pesan dalam satu form.</p></div>
+  <div class="feature"><div class="feature-icon">🧾</div><h3>Estimasi otomatis</h3><p>Perkiraan biaya dihitung langsung berdasarkan jumlah pesanan.</p></div>
+  <div class="feature"><div class="feature-icon">💬</div><h3>Langsung ke admin</h3><p>Detail pesanan otomatis dimasukkan ke pesan WhatsApp agar lebih praktis.</p></div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 <b>MyStore</b>. All rights reserved.</span><span>Made for your next level ✦</span></div></footer>
+<script>
+const platform = document.getElementById('platform');
+const service = document.getElementById('service');
+const quantity = document.getElementById('quantity');
+const total = document.getElementById('total');
+const minHint = document.getElementById('minHint');
+const rates = {'TikTok':['Followers','Likes','Views'],'Instagram':['Followers','Likes','Views'],'WhatsApp':['Reaction','Followers'],'YouTube':['Subscribers','Views','Likes'],'Facebook':['Followers','Likes','Views'],'Shopee':['Followers','Likes'],'Roblox':['Followers'],'Spotify':['Followers','Plays']};
+const formatRupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function updatePrice(){
+  let q = Math.max(100, Number(quantity.value)||100);
+  total.textContent = formatRupiah(Math.ceil(q/100)*5000);
+}
+platform.addEventListener('change',()=>{
+  service.innerHTML='<option value="">Pilih layanan</option>';
+  const list=rates[platform.value]||[];
+  list.forEach(item=>{const opt=document.createElement('option');opt.value=item;opt.textContent=item;service.appendChild(opt)});
+  service.disabled=!list.length;
+  quantity.min=100;minHint.textContent=platform.value==='WhatsApp'?'Minimal pesanan WhatsApp: 100.':'Minimal pesanan: 100.';
+});
+quantity.addEventListener('input',updatePrice);
+quantity.addEventListener('change',()=>{if(Number(quantity.value)<100)quantity.value=100;updatePrice()});
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const p=platform.value,s=service.value,link=document.getElementById('link').value.trim(),q=Number(quantity.value),name=document.getElementById('contact').value.trim();
+  if(!p||!s||!link||!Number.isFinite(q)||q<100){alert('Lengkapi detail pesanan. Minimal jumlah pesanan adalah 100.');return;}
+  const estimate=Math.ceil(q/100)*5000;
+  const message=`Halo Admin MyStore, saya ingin memesan layanan.%0A%0A*DETAIL PESANAN*%0APlatform: ${encodeURIComponent(p)}%0ALayanan: ${encodeURIComponent(s)}%0ALink: ${encodeURIComponent(link)}%0AJumlah: ${q}%0AEstimasi harga: ${encodeURIComponent(formatRupiah(estimate))}%0A${name?'Nama: '+encodeURIComponent(name)+'%0A':''}%0AMohon konfirmasi ketersediaan layanan dan harga final. Terima kasih.`;
+  window.open('https://wa.me/62881025595537?s=t&text='+message,'_blank');
+});
+updatePrice();
+</script>
+</body>
+</html>
